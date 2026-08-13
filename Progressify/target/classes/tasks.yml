@@ -1,0 +1,33 @@
+# Progressify dynamic tasks
+#
+# Tasks defined here are registered at startup alongside screen-based tasks and
+# are reloaded at runtime with /progressify reload. They do not need a button on
+# a screen, but they DO count toward overall progress and their category percent.
+#
+# Format:
+#   id       - unique task id (used in %progressify_task_<id>% and the API)
+#   category - category/screen id this task belongs to
+#              (used by %progressify_category_<category>%)
+#   type     - one of the TaskType values listed below
+#   filter   - material/entity filter, "*" matches everything.
+#              Multiple values: "ZOMBIE,SKELETON"  Prefix match: "DEEPSLATE*"
+#   target   - number required to complete the task
+#
+# TaskTypes: BLOCK_BREAK, BLOCK_PLACE, DISTANCE_WALKED, DISTANCE_BOAT, DISTANCE_NETHER,
+#   MOB_KILL, PLAYER_KILL, ITEM_CRAFT, ITEM_SMELT, ITEM_CONSUME, ITEM_OBTAIN,
+#   ANIMAL_BREED, FISH_CAUGHT, MONEY_EARNED, VILLAGER_TRADE, STRUCTURE_DISCOVER,
+#   BIOME_DISCOVER, POTION_EFFECT_GAIN, ADVANCEMENT, PLAYTIME, CUSTOM
+#
+# Example:
+# tasks:
+#   - id: "kill_warden"
+#     category: "combat"
+#     type: MOB_KILL
+#     filter: "WARDEN"
+#     target: 1
+#   - id: "craft_beacon"
+#     category: "crafting"
+#     type: ITEM_CRAFT
+#     filter: "BEACON"
+#     target: 1
+tasks: []

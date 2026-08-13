@@ -1,0 +1,32 @@
+name: Progressify
+version: 1.0.0
+main: com.progressify.ProgressifyPlugin
+api-version: 1.21
+author: Progressify
+description: Progression, ranking, achievement and native-style menu UI framework
+
+depend: []
+softdepend:
+  - PlaceholderAPI
+  - LuckPerms
+  - Vault
+
+commands:
+  progressify:
+    description: Main Progressify command
+    usage: /<command> <create|edit|delete|open|duplicate|add|rankup|list|reload>
+    aliases: [pgf, prog]
+    permission: progressify.admin
+  levelup:
+    description: Open the level up menu
+    usage: /<command>
+    aliases: [progress]
+    permission: progressify.use
+
+permissions:
+  progressify.admin:
+    description: Allows using /progressify commands
+    default: op
+  progressify.use:
+    description: Allows opening screens via command
+    default: true

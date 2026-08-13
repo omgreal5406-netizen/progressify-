@@ -1,0 +1,47 @@
+# Progressify Configuration
+# All screens are stored in plugins/Progressify/screens/
+# All player task progress is stored in the database below.
+
+settings:
+  # Maximum elements per page (0 = unlimited)
+  max-elements-per-page: 12
+  # Default bar length for progress bars
+  default-bar-length: 20
+  # Show a Back button at the bottom when navigating to a sub-screen
+  show-back-button: true
+  # Scroll the mouse wheel to change pages while a Progressify screen is open
+  scroll-to-navigate: true
+  # How often (seconds) progress is flushed to the database
+  flush-interval-seconds: 30
+  # How often (seconds) online playtime is credited to PLAYTIME tasks
+  playtime-interval-seconds: 60
+  # Enable debug logging
+  debug: false
+  rankup:
+    sound: ENTITY_PLAYER_LEVELUP
+    title: "<gradient:#FFE066:#FB8500>ʀᴀɴᴋ ᴜᴘ!</gradient>"
+    subtitle: "<white>You are now <gold>%progressify_rank%"
+    message: "<green>You advanced to <gold>%progressify_rank%<green>!"
+
+# Rank path. Progressify reads the current rank from the player's LuckPerms
+# primary group and promotes them to the next group in this list.
+ranks:
+  - prospect
+  - acolyte
+  - seraphim
+  - archangel
+  - paragon
+  - exalted
+
+database:
+  # sqlite or mysql
+  type: sqlite
+  # Used when type is sqlite
+  sqlite-file: progress.db
+  # Used when type is mysql
+  mysql:
+    host: localhost
+    port: 3306
+    database: progressify
+    username: root
+    password: ""
